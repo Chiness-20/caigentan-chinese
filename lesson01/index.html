@@ -250,6 +250,41 @@
     color: var(--ink);
   }
   .play-btn:hover, .dl-btn:hover { background: var(--jade-soft); border-color: var(--jade); }
+  .mini-play, .mini-dl {
+    border: 1px solid var(--border);
+    background: #FFFFFF;
+    border-radius: 6px;
+    width: 28px;
+    height: 28px;
+    font-size: 13px;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+    color: var(--ink);
+    vertical-align: middle;
+    flex-shrink: 0;
+  }
+  .mini-play:hover, .mini-dl:hover { background: var(--jade-soft); border-color: var(--jade); }
+  .section-header-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin: 0 0 14px;
+    padding-bottom: 8px;
+    border-bottom: 2px solid var(--jade-soft);
+  }
+  .section-header-row .section-title { margin: 0; padding-bottom: 0; border-bottom: none; }
+  .inline-audio-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
   a.btn { text-decoration: none; display: inline-flex; align-items: center; gap: 4px; }
   body.hide-py .py { display: none; }
   body.hide-ko .ko { display: none; }
@@ -326,7 +361,7 @@
   }
   @media print {
     body { background: #FFFFFF; }
-    .control-bar, .action-btns, .play-btn, .dl-btn, .status-text { display: none !important; }
+    .control-bar, .action-btns, .play-btn, .dl-btn, .mini-play, .mini-dl, .status-text { display: none !important; }
     .container { max-width: 100%; padding: 0; }
     header.hero, section.card { box-shadow: none; break-inside: avoid; }
     .line-card { break-inside: avoid; }
@@ -401,52 +436,55 @@
   </section>
 
   <section class="card">
-    <h2 class="section-title">3. 핵심 단어</h2>
+    <div class="section-header-row">
+      <h2 class="section-title">3. 핵심 단어</h2>
+      <a class="btn" href="1%EA%B0%95_%EB%8B%A8%EC%96%B4%EC%98%88%EB%AC%B8_MP3.zip" download="1강_단어예문_MP3.zip">📦 단어·예문 MP3 (ZIP)</a>
+    </div>
     <table class="vocab-table">
       <thead>
         <tr>
-          <th style="width:12%;">단어</th>
-          <th style="width:13%;">병음</th>
-          <th style="width:12%;">의미</th>
+          <th style="width:16%;">단어</th>
+          <th style="width:12%;">병음</th>
+          <th style="width:11%;">의미</th>
           <th style="width:9%;">HSK</th>
           <th>예문 (중국어 · 병음 · 해석)</th>
         </tr>
       </thead>
       <tbody>
         <tr>
-          <td class="word-zh">思维</td>
+          <td><div class="inline-audio-row"><span class="word-zh">思维</span><button class="mini-play" type="button" title="단어 듣기" onclick="playSingle('v01_word.mp3', null, '단어: 思维')">🔊</button></div></td>
           <td>sīwéi</td>
           <td>사고</td>
           <td><span class="hsk-pill">HSK5</span></td>
-          <td><div style="font-weight:700;">学语言不仅是学单词，更是学思维。</div><div style="color:var(--muted);font-size:12px;">Xué yǔyán bùjǐn shì xué dāncí, gèng shì xué sīwéi.</div><div>언어를 배운다는 것은 단어를 배우는 것이 아니라 사고를 배우는 것이다.</div></td>
+          <td><div class="inline-audio-row"><div style="font-weight:700;">学语言不仅是学单词，更是学思维。</div><div class="action-btns"><button class="mini-play" type="button" title="예문 듣기" onclick="playSingle('v01_ex.mp3', null, '예문: 思维')">🔊</button><a class="mini-dl" href="v01_ex.mp3" download="v01_ex.mp3" title="예문 MP3 다운로드">⬇️</a></div></div><div style="color:var(--muted);font-size:12px;">Xué yǔyán bùjǐn shì xué dāncí, gèng shì xué sīwéi.</div><div>언어를 배운다는 것은 단어를 배우는 것이 아니라 사고를 배우는 것이다.</div></td>
         </tr>
         <tr>
-          <td class="word-zh">表达</td>
+          <td><div class="inline-audio-row"><span class="word-zh">表达</span><button class="mini-play" type="button" title="단어 듣기" onclick="playSingle('v02_word.mp3', null, '단어: 表达')">🔊</button></div></td>
           <td>biǎodá</td>
           <td>표현하다</td>
           <td><span class="hsk-pill">HSK4</span></td>
-          <td><div style="font-weight:700;">他很会用中文表达自己的想法。</div><div style="color:var(--muted);font-size:12px;">Tā hěn huì yòng Zhōngwén biǎodá zìjǐ de xiǎngfǎ.</div><div>그는 중국어로 자신의 생각을 잘 표현한다.</div></td>
+          <td><div class="inline-audio-row"><div style="font-weight:700;">他很会用中文表达自己的想法。</div><div class="action-btns"><button class="mini-play" type="button" title="예문 듣기" onclick="playSingle('v02_ex.mp3', null, '예문: 表达')">🔊</button><a class="mini-dl" href="v02_ex.mp3" download="v02_ex.mp3" title="예문 MP3 다운로드">⬇️</a></div></div><div style="color:var(--muted);font-size:12px;">Tā hěn huì yòng Zhōngwén biǎodá zìjǐ de xiǎngfǎ.</div><div>그는 중국어로 자신의 생각을 잘 표현한다.</div></td>
         </tr>
         <tr>
-          <td class="word-zh">修养</td>
+          <td><div class="inline-audio-row"><span class="word-zh">修养</span><button class="mini-play" type="button" title="단어 듣기" onclick="playSingle('v03_word.mp3', null, '단어: 修养')">🔊</button></div></td>
           <td>xiūyǎng</td>
           <td>수양</td>
           <td><span class="hsk-pill">HSK6</span></td>
-          <td><div style="font-weight:700;">语言的深度来自内心的修养。</div><div style="color:var(--muted);font-size:12px;">Yǔyán de shēndù láizì nèixīn de xiūyǎng.</div><div>언어의 깊이는 내면의 수양에서 나온다.</div></td>
+          <td><div class="inline-audio-row"><div style="font-weight:700;">语言的深度来自内心的修养。</div><div class="action-btns"><button class="mini-play" type="button" title="예문 듣기" onclick="playSingle('v03_ex.mp3', null, '예문: 修养')">🔊</button><a class="mini-dl" href="v03_ex.mp3" download="v03_ex.mp3" title="예문 MP3 다운로드">⬇️</a></div></div><div style="color:var(--muted);font-size:12px;">Yǔyán de shēndù láizì nèixīn de xiūyǎng.</div><div>언어의 깊이는 내면의 수양에서 나온다.</div></td>
         </tr>
         <tr>
-          <td class="word-zh">思想</td>
+          <td><div class="inline-audio-row"><span class="word-zh">思想</span><button class="mini-play" type="button" title="단어 듣기" onclick="playSingle('v04_word.mp3', null, '단어: 思想')">🔊</button></div></td>
           <td>sīxiǎng</td>
           <td>사상</td>
           <td><span class="hsk-pill">HSK5</span></td>
-          <td><div style="font-weight:700;">语言的背后一定有思想。</div><div style="color:var(--muted);font-size:12px;">Yǔyán de bèihòu yídìng yǒu sīxiǎng.</div><div>언어의 뒤에는 반드시 사상이 있다.</div></td>
+          <td><div class="inline-audio-row"><div style="font-weight:700;">语言的背后一定有思想。</div><div class="action-btns"><button class="mini-play" type="button" title="예문 듣기" onclick="playSingle('v04_ex.mp3', null, '예문: 思想')">🔊</button><a class="mini-dl" href="v04_ex.mp3" download="v04_ex.mp3" title="예문 MP3 다운로드">⬇️</a></div></div><div style="color:var(--muted);font-size:12px;">Yǔyán de bèihòu yídìng yǒu sīxiǎng.</div><div>언어의 뒤에는 반드시 사상이 있다.</div></td>
         </tr>
         <tr>
-          <td class="word-zh">深度</td>
+          <td><div class="inline-audio-row"><span class="word-zh">深度</span><button class="mini-play" type="button" title="단어 듣기" onclick="playSingle('v05_word.mp3', null, '단어: 深度')">🔊</button></div></td>
           <td>shēndù</td>
           <td>깊이</td>
           <td><span class="hsk-pill">HSK5</span></td>
-          <td><div style="font-weight:700;">这句话很简单，但很有深度。</div><div style="color:var(--muted);font-size:12px;">Zhè jù huà hěn jiǎndān, dàn hěn yǒu shēndù.</div><div>이 문장은 단순하지만 깊이가 있다.</div></td>
+          <td><div class="inline-audio-row"><div style="font-weight:700;">这句话很简单，但很有深度。</div><div class="action-btns"><button class="mini-play" type="button" title="예문 듣기" onclick="playSingle('v05_ex.mp3', null, '예문: 深度')">🔊</button><a class="mini-dl" href="v05_ex.mp3" download="v05_ex.mp3" title="예문 MP3 다운로드">⬇️</a></div></div><div style="color:var(--muted);font-size:12px;">Zhè jù huà hěn jiǎndān, dàn hěn yǒu shēndù.</div><div>이 문장은 단순하지만 깊이가 있다.</div></td>
         </tr>
       </tbody>
     </table>
@@ -455,13 +493,25 @@
   <section class="card">
     <h2 class="section-title">4. 핵심 문법</h2>
     <div class="grammar-item">
-      <div class="grammar-title">문법 ① 不只是……更是…… <span style="font-weight:400;color:var(--muted);">(~일 뿐만 아니라 오히려 ~이다)</span></div>
+      <div class="inline-audio-row" style="margin-bottom:4px;">
+        <div class="grammar-title" style="margin-bottom:0;">문법 ① 不只是……更是…… <span style="font-weight:400;color:var(--muted);">(~일 뿐만 아니라 오히려 ~이다)</span></div>
+        <div class="action-btns">
+          <button class="btn" type="button" style="padding:4px 9px;font-size:12px;" onclick="playSingle('g01_ex.mp3', null, '문법 ①')">🔊 듣기</button>
+          <a class="btn" style="padding:4px 9px;font-size:12px;" href="g01_ex.mp3" download="g01_ex.mp3">⬇️ MP3</a>
+        </div>
+      </div>
       <div class="zh" style="font-size:17px;">学语言不只是学表达，更是学思维。</div>
       <div class="py">Xué yǔyán bùzhǐ shì xué biǎodá, gèng shì xué sīwéi.</div>
       <div class="ko">언어를 배우는 것은 표현을 배우는 것만이 아니라 사고를 배우는 것이다.</div>
     </div>
     <div class="grammar-item">
-      <div class="grammar-title">문법 ② A 来自 B <span style="font-weight:400;color:var(--muted);">(A는 B에서 비롯된다)</span></div>
+      <div class="inline-audio-row" style="margin-bottom:4px;">
+        <div class="grammar-title" style="margin-bottom:0;">문법 ② A 来自 B <span style="font-weight:400;color:var(--muted);">(A는 B에서 비롯된다)</span></div>
+        <div class="action-btns">
+          <button class="btn" type="button" style="padding:4px 9px;font-size:12px;" onclick="playSingle('g02_ex.mp3', null, '문법 ②')">🔊 듣기</button>
+          <a class="btn" style="padding:4px 9px;font-size:12px;" href="g02_ex.mp3" download="g02_ex.mp3">⬇️ MP3</a>
+        </div>
+      </div>
       <div class="zh" style="font-size:17px;">语言的深度来自内心的修养。</div>
       <div class="py">Yǔyán de shēndù láizì nèixīn de xiūyǎng.</div>
       <div class="ko">언어의 깊이는 내면의 수양에서 나온다.</div>

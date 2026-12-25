@@ -1,0 +1,799 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>채근담으로 배우는 중국어 회화 — 제47강 실전 회화 교재</title>
+<style>
+  :root {
+    --bg: #FAF8F4;
+    --card: #FFFFFF;
+    --ink: #1F2937;
+    --muted: #6B7280;
+    --border: #E5E0D5;
+    --jade: #2C5E4F;
+    --jade-soft: #EEF4F2;
+    --vermilion: #9B2C2C;
+    --vermilion-soft: #FDF2F2;
+    --shadow: 0 2px 10px rgba(31, 41, 55, 0.06);
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: "Malgun Gothic", "Apple SD Gothic Neo", "Noto Sans KR", "Microsoft YaHei", sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    line-height: 1.6;
+  }
+  .container {
+    max-width: 920px;
+    margin: 0 auto;
+    padding: 20px 16px 60px;
+  }
+  header.hero {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-top: 5px solid var(--jade);
+    border-radius: 12px;
+    padding: 24px 24px 20px;
+    box-shadow: var(--shadow);
+    margin-bottom: 16px;
+  }
+  .eyebrow {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--jade);
+    letter-spacing: 0.04em;
+    margin-bottom: 6px;
+  }
+  h1 {
+    margin: 0 0 6px;
+    font-size: 24px;
+    line-height: 1.3;
+  }
+  .subtitle {
+    margin: 0 0 14px;
+    color: var(--muted);
+    font-size: 15px;
+  }
+  .situation {
+    background: var(--jade-soft);
+    border-left: 4px solid var(--jade);
+    padding: 10px 14px;
+    border-radius: 6px;
+    font-size: 14px;
+  }
+  .control-bar {
+    position: sticky;
+    top: 8px;
+    z-index: 20;
+    background: rgba(255, 255, 255, 0.96);
+    backdrop-filter: blur(6px);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 12px 14px;
+    box-shadow: 0 4px 16px rgba(31, 41, 55, 0.1);
+    margin-bottom: 20px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 12px;
+    align-items: center;
+  }
+  .btn {
+    border: 1px solid var(--border);
+    background: #FFFFFF;
+    color: var(--ink);
+    border-radius: 8px;
+    padding: 7px 12px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.15s ease;
+    font-family: inherit;
+  }
+  .btn:hover { background: #F3EFE6; }
+  .btn-primary {
+    background: var(--jade);
+    color: #FFFFFF;
+    border-color: var(--jade);
+  }
+  .btn-primary:hover { background: #234B3F; }
+  .btn-stop {
+    background: var(--vermilion);
+    color: #FFFFFF;
+    border-color: var(--vermilion);
+  }
+  .btn-stop:hover { background: #7F2323; }
+  .control-group {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 13px;
+    color: #374151;
+  }
+  select {
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 5px 8px;
+    font-size: 13px;
+    background: #FFFFFF;
+    color: var(--ink);
+    font-family: inherit;
+  }
+  .full-audio-wrap {
+    width: 100%;
+    margin-top: 4px;
+    display: none;
+    align-items: center;
+    gap: 10px;
+    padding-top: 8px;
+    border-top: 1px dashed var(--border);
+  }
+  .full-audio-wrap.open { display: flex; }
+  .full-audio-wrap audio { flex: 1; height: 34px; }
+  section.card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 20px 22px;
+    box-shadow: var(--shadow);
+    margin-bottom: 18px;
+  }
+  h2.section-title {
+    margin: 0 0 14px;
+    font-size: 18px;
+    color: var(--jade);
+    padding-bottom: 8px;
+    border-bottom: 2px solid var(--jade-soft);
+  }
+  .section-header-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin: 0 0 14px;
+    padding-bottom: 8px;
+    border-bottom: 2px solid var(--jade-soft);
+  }
+  .section-header-row .section-title { margin: 0; padding-bottom: 0; border-bottom: none; }
+  .inline-audio-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .motto-box {
+    background: var(--bg);
+    border-left: 5px solid var(--vermilion);
+    border-radius: 8px;
+    padding: 16px 18px;
+  }
+  .motto-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+  .motto-zh {
+    font-size: 24px;
+    font-weight: 700;
+    color: var(--vermilion);
+    font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans SC", sans-serif;
+  }
+  .motto-py { font-size: 14px; color: var(--muted); margin: 4px 0 6px; }
+  .motto-ko { font-size: 16px; font-weight: 700; margin-bottom: 6px; }
+  .motto-desc { font-size: 14px; color: #4B5563; margin: 0; }
+  .stage-heading {
+    margin: 20px 0 10px;
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--jade);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .stage-heading:first-of-type { margin-top: 6px; }
+  .line-card {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 12px 14px;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    margin-bottom: 8px;
+    background: #FFFFFF;
+    cursor: pointer;
+    transition: border-color 0.15s, background 0.15s, transform 0.1s;
+  }
+  .line-card:nth-of-type(even) { background: #FCFBF8; }
+  .line-card:hover { border-color: #B8C7C1; }
+  .line-card.playing {
+    border-color: var(--jade);
+    background: var(--jade-soft);
+    box-shadow: 0 0 0 2px rgba(44, 94, 79, 0.18);
+  }
+  .badge-col {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    min-width: 44px;
+    gap: 4px;
+  }
+  .badge {
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    font-size: 14px;
+    color: #FFFFFF;
+    background: var(--jade);
+  }
+  .badge.B {
+    background: var(--vermilion);
+  }
+  .line-num { font-size: 11px; color: var(--muted); }
+  .line-body { flex: 1; min-width: 0; }
+  .zh {
+    font-size: 20px;
+    font-weight: 700;
+    color: #111827;
+    font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans SC", sans-serif;
+    margin-bottom: 2px;
+  }
+  .py { font-size: 14px; color: var(--muted); margin-bottom: 2px; }
+  .ko { font-size: 14px; color: #374151; }
+  .action-btns {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    flex-shrink: 0;
+  }
+  .play-btn, .dl-btn {
+    border: 1px solid var(--border);
+    background: #FFFFFF;
+    border-radius: 8px;
+    width: 38px;
+    height: 38px;
+    font-size: 16px;
+    cursor: pointer;
+    flex-shrink: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+    color: var(--ink);
+  }
+  .play-btn:hover, .dl-btn:hover { background: var(--jade-soft); border-color: var(--jade); }
+  .mini-play, .mini-dl {
+    border: 1px solid var(--border);
+    background: #FFFFFF;
+    border-radius: 6px;
+    width: 28px;
+    height: 28px;
+    font-size: 13px;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+    color: var(--ink);
+    vertical-align: middle;
+    flex-shrink: 0;
+  }
+  .mini-play:hover, .mini-dl:hover { background: var(--jade-soft); border-color: var(--jade); }
+  a.btn { text-decoration: none; display: inline-flex; align-items: center; gap: 4px; }
+  body.hide-py .py { display: none; }
+  body.hide-ko .ko { display: none; }
+  body.mask-a .line-card[data-speaker="A"]:not(.revealed) .zh,
+  body.mask-b .line-card[data-speaker="B"]:not(.revealed) .zh,
+  body.mask-all .line-card:not(.revealed) .zh {
+    filter: blur(7px);
+    user-select: none;
+  }
+  body.mask-a .line-card[data-speaker="A"]:not(.revealed) .py,
+  body.mask-b .line-card[data-speaker="B"]:not(.revealed) .py,
+  body.mask-all .line-card:not(.revealed) .py {
+    visibility: hidden;
+  }
+  table.vocab-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 14px;
+  }
+  table.vocab-table th,
+  table.vocab-table td {
+    border: 1px solid var(--border);
+    padding: 9px 10px;
+    text-align: left;
+    vertical-align: top;
+  }
+  table.vocab-table th {
+    background: var(--jade);
+    color: #FFFFFF;
+    font-weight: 600;
+  }
+  .word-zh {
+    font-size: 17px;
+    font-weight: 700;
+    font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans SC", sans-serif;
+  }
+  .hsk-pill {
+    display: inline-block;
+    background: var(--vermilion-soft);
+    color: var(--vermilion);
+    border-radius: 99px;
+    padding: 1px 8px;
+    font-size: 12px;
+    font-weight: 700;
+  }
+  .grammar-item {
+    background: var(--bg);
+    border-radius: 8px;
+    padding: 12px 14px;
+    margin-bottom: 10px;
+    border-left: 4px solid var(--jade);
+  }
+  .grammar-item:last-child { margin-bottom: 0; }
+  .grammar-title { font-weight: 700; color: var(--jade); margin-bottom: 4px; }
+  .activity-box textarea {
+    width: 100%;
+    min-height: 110px;
+    margin-top: 10px;
+    padding: 10px 12px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    font-family: inherit;
+    font-size: 14px;
+    resize: vertical;
+  }
+  .status-text {
+    font-size: 12px;
+    color: var(--muted);
+    margin-left: auto;
+  }
+  @media (max-width: 640px) {
+    .zh { font-size: 18px; }
+    .motto-zh { font-size: 20px; }
+    table.vocab-table { font-size: 12px; }
+    .control-bar { position: static; }
+  }
+  @media print {
+    body { background: #FFFFFF; }
+    .control-bar, .action-btns, .play-btn, .dl-btn, .mini-play, .mini-dl, .status-text { display: none !important; }
+    .container { max-width: 100%; padding: 0; }
+    header.hero, section.card { box-shadow: none; break-inside: avoid; }
+    .line-card { break-inside: avoid; }
+  }
+</style>
+</head>
+<body>
+<div class="container">
+  <header class="hero">
+    <div class="eyebrow">채근담으로 배우는 중국어 회화 · 제5모듈(柳暗花明)</div>
+    <h1>제47강 실전 회화 교재</h1>
+    <p class="subtitle">위기를 관리하는 품격 있는 리더의 중국어 스피치: 危机领导力 (혼란 속에서 방향을 세우는 말의 힘)</p>
+    <div class="situation"><strong>상황:</strong> 조직 위기·프로젝트 문제 상황에서 리더(B)가 팀·구성원 앞에서 『채근담』의 临事不乱·处变不惊 지혜로 침착함·책임·방향을 제시하며 신뢰를 회복하는 실전 리더 스피치 20문장.</div>
+  </header>
+
+  <div class="control-bar" aria-label="재생 및 학습 도구">
+    <button class="btn btn-primary" id="btnPlayAll" type="button">▶ 전체 연속 재생</button>
+    <button class="btn btn-stop" id="btnStop" type="button" style="display:none;">⏹ 정지</button>
+    <button class="btn" id="btnToggleFullAudio" type="button">🎧 전체 합본 MP3</button>
+    <a class="btn" href="audio/lesson47_20lines_mp3.zip" download="47강_실전회화_20문장_MP3.zip">📦 20문장 MP3 (ZIP)</a>
+    <label class="control-group">배속
+      <select id="speedSelect">
+        <option value="0.75">0.75x</option>
+        <option value="1.0" selected>1.0x</option>
+        <option value="1.25">1.25x</option>
+      </select>
+    </label>
+    <label class="control-group">
+      <input type="checkbox" id="chkRepeat"> 2회 반복
+    </label>
+    <label class="control-group">
+      <input type="checkbox" id="chkPy" checked> 병음 보기
+    </label>
+    <label class="control-group">
+      <input type="checkbox" id="chkKo" checked> 해석 보기
+    </label>
+    <label class="control-group">연습
+      <select id="roleSelect">
+        <option value="none" selected>전체 보기</option>
+        <option value="mask-all">스피치 암기 연습 (중국어 가리기)</option>
+      </select>
+    </label>
+    <button class="btn" type="button" onclick="window.print()">🖨️ 인쇄하기</button>
+    <span class="status-text" id="statusText">문장을 클릭하면 음성이 재생됩니다</span>
+    <div class="full-audio-wrap" id="fullAudioWrap">
+      <span style="font-size:13px;font-weight:600;color:var(--jade);">합본:</span>
+      <audio id="fullAudioPlayer" controls preload="metadata" src="audio/00_full.mp3"></audio>
+      <a class="btn" href="audio/00_full.mp3" download="47강_전체문장.mp3">⬇️ 합본 다운로드</a>
+    </div>
+  </div>
+
+  <section class="card">
+    <h2 class="section-title">1. 채근담 핵심 사상</h2>
+    <div class="motto-box">
+      <div class="motto-top">
+        <div class="motto-zh">临事不乱，处变不惊</div>
+        <div class="action-btns">
+          <button class="btn" type="button" onclick="playSingle('audio/00_motto.mp3', null, '핵심 사상')">🔊 듣기</button>
+          <a class="btn" href="audio/00_motto.mp3" download="47강_핵심사상.mp3">⬇️ MP3</a>
+        </div>
+      </div>
+      <div class="motto-py">Lín shì bú luàn, chǔ biàn bù jīng</div>
+      <div class="motto-ko">일을 앞두고도 어지럽지 않고, 변화 앞에서도 놀라지 않는다.</div>
+      <p class="motto-desc">또한 『채근담』은 “一念安，则众心安(한 사람의 마음이 안정되면, 많은 사람의 마음도 안정된다)”고 말한다. 진정한 리더는 위기 앞에서 사실을 숨기지 않되 과장하지 않고, 책임을 지되 공포를 확산시키지 않는다.</p>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2 class="section-title">2. 실전 회화 — 리더 스피치 (4단계 · 20문장)</h2>
+    <div id="dialogueContainer"></div>
+  </section>
+
+  <section class="card">
+    <div class="section-header-row">
+      <h2 class="section-title">3. 핵심 단어 (10개)</h2>
+      <a class="btn" href="audio/lesson47_vocab_mp3.zip" download="47강_단어예문_MP3.zip">📦 단어·예문 MP3 (ZIP)</a>
+    </div>
+    <table class="vocab-table">
+      <thead>
+        <tr>
+          <th style="width:16%;">단어</th>
+          <th style="width:14%;">병음</th>
+          <th style="width:15%;">의미</th>
+          <th style="width:9%;">HSK</th>
+          <th>예문 (중국어 · 병음 · 해석)</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><div class="inline-audio-row"><span class="word-zh">危机</span><button class="mini-play" type="button" title="단어 듣기" onclick="playSingle('audio/v01_word.mp3', null, '단어: 危机')">🔊</button></div></td>
+          <td>wēijī</td>
+          <td>위기</td>
+          <td><span class="hsk-pill">HSK4</span></td>
+          <td><div class="inline-audio-row"><div style="font-weight:700;">面对危机。</div><div class="action-btns"><button class="mini-play" type="button" title="예문 듣기" onclick="playSingle('audio/v01_ex.mp3', null, '예문: 危机')">🔊</button><a class="mini-dl" href="audio/v01_ex.mp3" download="v01_ex.mp3" title="예문 MP3 다운로드">⬇️</a></div></div><div style="color:var(--muted);font-size:12px;">Miànduì wēijī.</div><div>위기를 마주하다.</div></td>
+        </tr>
+        <tr>
+          <td><div class="inline-audio-row"><span class="word-zh">局面</span><button class="mini-play" type="button" title="단어 듣기" onclick="playSingle('audio/v02_word.mp3', null, '단어: 局面')">🔊</button></div></td>
+          <td>júmiàn</td>
+          <td>국면, 상황</td>
+          <td><span class="hsk-pill">HSK5</span></td>
+          <td><div class="inline-audio-row"><div style="font-weight:700;">当前局面。</div><div class="action-btns"><button class="mini-play" type="button" title="예문 듣기" onclick="playSingle('audio/v02_ex.mp3', null, '예문: 局面')">🔊</button><a class="mini-dl" href="audio/v02_ex.mp3" download="v02_ex.mp3" title="예문 MP3 다운로드">⬇️</a></div></div><div style="color:var(--muted);font-size:12px;">Dāngqián júmiàn.</div><div>현재 국면.</div></td>
+        </tr>
+        <tr>
+          <td><div class="inline-audio-row"><span class="word-zh">稳定</span><button class="mini-play" type="button" title="단어 듣기" onclick="playSingle('audio/v03_word.mp3', null, '단어: 稳定')">🔊</button></div></td>
+          <td>wěndìng</td>
+          <td>안정시키다</td>
+          <td><span class="hsk-pill">HSK4</span></td>
+          <td><div class="inline-audio-row"><div style="font-weight:700;">稳定情绪。</div><div class="action-btns"><button class="mini-play" type="button" title="예문 듣기" onclick="playSingle('audio/v03_ex.mp3', null, '예문: 稳定')">🔊</button><a class="mini-dl" href="audio/v03_ex.mp3" download="v03_ex.mp3" title="예문 MP3 다운로드">⬇️</a></div></div><div style="color:var(--muted);font-size:12px;">Wěndìng qíngxù.</div><div>감정을 안정시키다.</div></td>
+        </tr>
+        <tr>
+          <td><div class="inline-audio-row"><span class="word-zh">责任</span><button class="mini-play" type="button" title="단어 듣기" onclick="playSingle('audio/v04_word.mp3', null, '단어: 责任')">🔊</button></div></td>
+          <td>zérèn</td>
+          <td>책임</td>
+          <td><span class="hsk-pill">HSK3</span></td>
+          <td><div class="inline-audio-row"><div style="font-weight:700;">承担责任。</div><div class="action-btns"><button class="mini-play" type="button" title="예문 듣기" onclick="playSingle('audio/v04_ex.mp3', null, '예문: 责任')">🔊</button><a class="mini-dl" href="audio/v04_ex.mp3" download="v04_ex.mp3" title="예문 MP3 다운로드">⬇️</a></div></div><div style="color:var(--muted);font-size:12px;">Chéngdān zérèn.</div><div>책임을 지다.</div></td>
+        </tr>
+        <tr>
+          <td><div class="inline-audio-row"><span class="word-zh">判断</span><button class="mini-play" type="button" title="단어 듣기" onclick="playSingle('audio/v05_word.mp3', null, '단어: 判断')">🔊</button></div></td>
+          <td>pànduàn</td>
+          <td>판단</td>
+          <td><span class="hsk-pill">HSK4</span></td>
+          <td><div class="inline-audio-row"><div style="font-weight:700;">冷静判断。</div><div class="action-btns"><button class="mini-play" type="button" title="예문 듣기" onclick="playSingle('audio/v05_ex.mp3', null, '예문: 判断')">🔊</button><a class="mini-dl" href="audio/v05_ex.mp3" download="v05_ex.mp3" title="예문 MP3 다운로드">⬇️</a></div></div><div style="color:var(--muted);font-size:12px;">Lěngjìng pànduàn.</div><div>침착한 판단.</div></td>
+        </tr>
+        <tr>
+          <td><div class="inline-audio-row"><span class="word-zh">措施</span><button class="mini-play" type="button" title="단어 듣기" onclick="playSingle('audio/v06_word.mp3', null, '단어: 措施')">🔊</button></div></td>
+          <td>cuòshī</td>
+          <td>조치</td>
+          <td><span class="hsk-pill">HSK4</span></td>
+          <td><div class="inline-audio-row"><div style="font-weight:700;">应对措施。</div><div class="action-btns"><button class="mini-play" type="button" title="예문 듣기" onclick="playSingle('audio/v06_ex.mp3', null, '예문: 措施')">🔊</button><a class="mini-dl" href="audio/v06_ex.mp3" download="v06_ex.mp3" title="예문 MP3 다운로드">⬇️</a></div></div><div style="color:var(--muted);font-size:12px;">Yìngduì cuòshī.</div><div>대응 조치.</div></td>
+        </tr>
+        <tr>
+          <td><div class="inline-audio-row"><span class="word-zh">沟通</span><button class="mini-play" type="button" title="단어 듣기" onclick="playSingle('audio/v07_word.mp3', null, '단어: 沟通')">🔊</button></div></td>
+          <td>gōutōng</td>
+          <td>소통</td>
+          <td><span class="hsk-pill">HSK3</span></td>
+          <td><div class="inline-audio-row"><div style="font-weight:700;">加强沟通。</div><div class="action-btns"><button class="mini-play" type="button" title="예문 듣기" onclick="playSingle('audio/v07_ex.mp3', null, '예문: 沟通')">🔊</button><a class="mini-dl" href="audio/v07_ex.mp3" download="v07_ex.mp3" title="예문 MP3 다운로드">⬇️</a></div></div><div style="color:var(--muted);font-size:12px;">Jiāqiáng gōutōng.</div><div>소통을 강화하다.</div></td>
+        </tr>
+        <tr>
+          <td><div class="inline-audio-row"><span class="word-zh">信心</span><button class="mini-play" type="button" title="단어 듣기" onclick="playSingle('audio/v08_word.mp3', null, '단어: 信心')">🔊</button></div></td>
+          <td>xìnxīn</td>
+          <td>신뢰, 자신감</td>
+          <td><span class="hsk-pill">HSK3</span></td>
+          <td><div class="inline-audio-row"><div style="font-weight:700;">恢复信心。</div><div class="action-btns"><button class="mini-play" type="button" title="예문 듣기" onclick="playSingle('audio/v08_ex.mp3', null, '예문: 信心')">🔊</button><a class="mini-dl" href="audio/v08_ex.mp3" download="v08_ex.mp3" title="예문 MP3 다운로드">⬇️</a></div></div><div style="color:var(--muted);font-size:12px;">Huīfù xìnxīn.</div><div>신뢰를 회복하다.</div></td>
+        </tr>
+        <tr>
+          <td><div class="inline-audio-row"><span class="word-zh">团队</span><button class="mini-play" type="button" title="단어 듣기" onclick="playSingle('audio/v09_word.mp3', null, '단어: 团队')">🔊</button></div></td>
+          <td>tuánduì</td>
+          <td>팀</td>
+          <td><span class="hsk-pill">HSK3</span></td>
+          <td><div class="inline-audio-row"><div style="font-weight:700;">团队合作。</div><div class="action-btns"><button class="mini-play" type="button" title="예문 듣기" onclick="playSingle('audio/v09_ex.mp3', null, '예문: 团队')">🔊</button><a class="mini-dl" href="audio/v09_ex.mp3" download="v09_ex.mp3" title="예문 MP3 다운로드">⬇️</a></div></div><div style="color:var(--muted);font-size:12px;">Tuánduì hézuò.</div><div>팀 협력.</div></td>
+        </tr>
+        <tr>
+          <td><div class="inline-audio-row"><span class="word-zh">方向</span><button class="mini-play" type="button" title="단어 듣기" onclick="playSingle('audio/v10_word.mp3', null, '단어: 方向')">🔊</button></div></td>
+          <td>fāngxiàng</td>
+          <td>방향</td>
+          <td><span class="hsk-pill">HSK3</span></td>
+          <td><div class="inline-audio-row"><div style="font-weight:700;">明确方向。</div><div class="action-btns"><button class="mini-play" type="button" title="예문 듣기" onclick="playSingle('audio/v10_ex.mp3', null, '예문: 方向')">🔊</button><a class="mini-dl" href="audio/v10_ex.mp3" download="v10_ex.mp3" title="예문 MP3 다운로드">⬇️</a></div></div><div style="color:var(--muted);font-size:12px;">Míngquè fāngxiàng.</div><div>방향을 분명히 하다.</div></td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section class="card">
+    <h2 class="section-title">4. 핵심 문법</h2>
+    <div class="grammar-item">
+      <div class="inline-audio-row" style="margin-bottom:4px;">
+        <div class="grammar-title" style="margin-bottom:0;">문법 ① 目前… <span style="font-weight:400;color:var(--muted);">(현재 ~)</span></div>
+        <div class="action-btns">
+          <button class="btn" type="button" style="padding:4px 9px;font-size:12px;" onclick="playSingle('audio/g01_ex.mp3', null, '문법 ①')">🔊 듣기</button>
+          <a class="btn" style="padding:4px 9px;font-size:12px;" href="audio/g01_ex.mp3" download="g01_ex.mp3">⬇️ MP3</a>
+        </div>
+      </div>
+      <div class="zh" style="font-size:17px;">目前我们面临一些困难。</div>
+      <div class="py">Mùqián wǒmen miànlín yìxiē kùnnan.</div>
+      <div class="ko">현재 우리는 몇 가지 어려움에 직면해 있습니다.</div>
+    </div>
+    <div class="grammar-item">
+      <div class="inline-audio-row" style="margin-bottom:4px;">
+        <div class="grammar-title" style="margin-bottom:0;">문법 ② 我会… <span style="font-weight:400;color:var(--muted);">(저는 ~하겠습니다)</span></div>
+        <div class="action-btns">
+          <button class="btn" type="button" style="padding:4px 9px;font-size:12px;" onclick="playSingle('audio/g02_ex.mp3', null, '문법 ②')">🔊 듣기</button>
+          <a class="btn" style="padding:4px 9px;font-size:12px;" href="audio/g02_ex.mp3" download="g02_ex.mp3">⬇️ MP3</a>
+        </div>
+      </div>
+      <div class="zh" style="font-size:17px;">我会承担相应的责任。</div>
+      <div class="py">Wǒ huì chéngdān xiāngyìng de zérèn.</div>
+      <div class="ko">저는 이에 대한 책임을 지겠습니다.</div>
+    </div>
+    <div class="grammar-item">
+      <div class="inline-audio-row" style="margin-bottom:4px;">
+        <div class="grammar-title" style="margin-bottom:0;">문법 ③ 最重要的是… <span style="font-weight:400;color:var(--muted);">(가장 중요한 것은 ~입니다)</span></div>
+        <div class="action-btns">
+          <button class="btn" type="button" style="padding:4px 9px;font-size:12px;" onclick="playSingle('audio/g03_ex.mp3', null, '문법 ③')">🔊 듣기</button>
+          <a class="btn" style="padding:4px 9px;font-size:12px;" href="audio/g03_ex.mp3" download="g03_ex.mp3">⬇️ MP3</a>
+        </div>
+      </div>
+      <div class="zh" style="font-size:17px;">现在最重要的是稳定局面。</div>
+      <div class="py">Xiànzài zuì zhòngyào de shì wěndìng júmiàn.</div>
+      <div class="ko">지금 가장 중요한 것은 상황을 안정시키는 것입니다.</div>
+    </div>
+  </section>
+
+  <section class="card activity-box">
+    <h2 class="section-title">5. 학습자 활동</h2>
+    <p style="margin:0 0 6px;"><strong>스피치 연습:</strong> 위기 상황 리더 발언 1분 구성 / <strong>롤플레잉:</strong> 프로젝트 실패 후 팀 미팅 재현</p>
+    <p style="margin:0;color:#374151;"><strong>작문(HSK 6급):</strong> 주제 “危机中的领导语言” (180자 내외 작성)</p>
+    <textarea placeholder="여기에 “危机中的领导语言”를 주제로 180자 내외 중국어 작문을 연습해 보세요..."></textarea>
+  </section>
+</div>
+
+<script>
+const STAGES = [
+  {
+    name: "1단계: 위기 상황 인식",
+    lines: [
+      { num: "01", file: "audio/01.mp3", speaker: "B", zh: "目前项目遇到了一些问题。", py: "Mùqián xiàngmù yùdào le yìxiē wèntí.", ko: "현재 프로젝트에 몇 가지 문제가 발생했습니다." },
+      { num: "02", file: "audio/02.mp3", speaker: "B", zh: "我知道大家都很担心。", py: "Wǒ zhīdào dàjiā dōu hěn dānxīn.", ko: "모두가 걱정하고 있다는 걸 알고 있습니다." },
+      { num: "03", file: "audio/03.mp3", speaker: "B", zh: "情况确实不理想。", py: "Qíngkuàng quèshí bù lǐxiǎng.", ko: "상황이 확실히 좋지는 않습니다." },
+      { num: "04", file: "audio/04.mp3", speaker: "B", zh: "但我们需要冷静面对。", py: "Dàn wǒmen xūyào lěngjìng miànduì.", ko: "하지만 우리는 침착하게 마주해야 합니다." },
+      { num: "05", file: "audio/05.mp3", speaker: "B", zh: "慌乱解决不了问题。", py: "Huāngluàn jiějué bù liǎo wèntí.", ko: "혼란은 문제를 해결하지 못합니다." }
+    ]
+  },
+  {
+    name: "2단계: 책임과 안정",
+    lines: [
+      { num: "06", file: "audio/06.mp3", speaker: "B", zh: "作为负责人，我会承担责任。", py: "Zuòwéi fùzérén, wǒ huì chéngdān zérèn.", ko: "책임자로서 제가 책임을 지겠습니다." },
+      { num: "07", file: "audio/07.mp3", speaker: "B", zh: "问题不会推给任何个人。", py: "Wèntí bú huì tuī gěi rènhé gèrén.", ko: "문제를 개인에게 떠넘기지 않겠습니다." },
+      { num: "08", file: "audio/08.mp3", speaker: "B", zh: "现在最重要的是稳定情绪。", py: "Xiànzài zuì zhòngyào de shì wěndìng qíngxù.", ko: "지금 가장 중요한 것은 감정을 안정시키는 것입니다." },
+      { num: "09", file: "audio/09.mp3", speaker: "B", zh: "我们还是一个团队。", py: "Wǒmen háishi yí ge tuánduì.", ko: "우리는 여전히 하나의 팀입니다." },
+      { num: "10", file: "audio/10.mp3", speaker: "B", zh: "彼此的信任不能丢。", py: "Bǐcǐ de xìnrèn bù néng diū.", ko: "서로의 신뢰를 잃어서는 안 됩니다." }
+    ]
+  },
+  {
+    name: "3단계: 방향과 조치 제시",
+    lines: [
+      { num: "11", file: "audio/11.mp3", speaker: "B", zh: "我们已经在重新评估情况。", py: "Wǒmen yǐjīng zài chóngxīn pínggū qíngkuàng.", ko: "우리는 상황을 재평가하고 있습니다." },
+      { num: "12", file: "audio/12.mp3", speaker: "B", zh: "接下来会采取具体措施。", py: "Jiēxiàlái huì cǎiqǔ jùtǐ cuòshī.", ko: "다음 단계로 구체적인 조치를 취하겠습니다." },
+      { num: "13", file: "audio/13.mp3", speaker: "B", zh: "每一步都会及时沟通。", py: "Měi yí bù dōu huì jíshí gōutōng.", ko: "매 단계마다 즉시 소통하겠습니다." },
+      { num: "14", file: "audio/14.mp3", speaker: "B", zh: "不隐瞒，也不夸大。", py: "Bù yǐnmán, yě bù kuādà.", ko: "숨기지도, 과장하지도 않겠습니다." },
+      { num: "15", file: "audio/15.mp3", speaker: "B", zh: "让大家清楚知道方向。", py: "Ràng dàjiā qīngchu zhīdào fāngxiàng.", ko: "모두가 방향을 분명히 알게 하겠습니다." }
+    ]
+  },
+  {
+    name: "4단계: 신뢰 회복과 다짐",
+    lines: [
+      { num: "16", file: "audio/16.mp3", speaker: "B", zh: "我理解大家的压力。", py: "Wǒ lǐjiě dàjiā de yālì.", ko: "여러분의 압박을 이해합니다." },
+      { num: "17", file: "audio/17.mp3", speaker: "B", zh: "也感谢你们的坚持。", py: "Yě gǎnxiè nǐmen de jiānchí.", ko: "여러분의 버팀에 감사드립니다." },
+      { num: "18", file: "audio/18.mp3", speaker: "B", zh: "只要我们稳住，就有机会。", py: "Zhǐyào wǒmen wěn zhù, jiù yǒu jīhuì.", ko: "우리가 흔들리지 않으면 기회는 있습니다." },
+      { num: "19", file: "audio/19.mp3", speaker: "B", zh: "困难不会定义我们。", py: "Kùnnan bú huì dìngyì wǒmen.", ko: "어려움이 우리를 규정하지는 않습니다." },
+      { num: "20", file: "audio/20.mp3", speaker: "B", zh: "我们如何应对，才是关键。", py: "Wǒmen rúhé yìngduì, cái shì guānjiàn.", ko: "어떻게 대응하느냐가 핵심입니다." }
+    ]
+  }
+];
+
+const allLines = [];
+const container = document.getElementById("dialogueContainer");
+STAGES.forEach(stage => {
+  const h = document.createElement("div");
+  h.className = "stage-heading";
+  h.textContent = stage.name;
+  container.appendChild(h);
+
+  stage.lines.forEach(line => {
+    const card = document.createElement("div");
+    card.className = "line-card";
+    card.dataset.file = line.file;
+    card.dataset.speaker = line.speaker;
+    card.innerHTML = `
+      <div class="badge-col">
+        <span class="badge ${line.speaker}">${line.speaker}</span>
+        <span class="line-num">${line.num}</span>
+      </div>
+      <div class="line-body">
+        <div class="zh">${line.zh}</div>
+        <div class="py">${line.py}</div>
+        <div class="ko">${line.ko}</div>
+      </div>
+      <div class="action-btns">
+        <button class="play-btn" type="button" title="이 문장 듣기">🔊</button>
+        <a class="dl-btn" href="${line.file}" download="${line.num}.mp3" title="이 문장 MP3 다운로드">⬇️</a>
+      </div>
+    `;
+    const btn = card.querySelector(".play-btn");
+    btn.addEventListener("click", (e) => {
+      e.stopPropagation();
+      stopAll();
+      playSingle(line.file, card, `${line.num} (${line.speaker})`);
+    });
+    const dlBtn = card.querySelector(".dl-btn");
+    dlBtn.addEventListener("click", (e) => {
+      e.stopPropagation();
+    });
+    card.addEventListener("click", () => {
+      if (document.body.classList.contains("mask-all") || document.body.classList.contains("mask-a") || document.body.classList.contains("mask-b")) {
+        card.classList.toggle("revealed");
+      }
+      stopAll();
+      playSingle(line.file, card, `${line.num} (${line.speaker})`);
+    });
+    container.appendChild(card);
+    allLines.push({ line, card });
+  });
+});
+
+const audio = new Audio();
+const fullAudioPlayer = document.getElementById("fullAudioPlayer");
+const speedSelect = document.getElementById("speedSelect");
+const chkRepeat = document.getElementById("chkRepeat");
+const statusText = document.getElementById("statusText");
+const btnPlayAll = document.getElementById("btnPlayAll");
+const btnStop = document.getElementById("btnStop");
+
+let isPlayingAll = false;
+let seqToken = 0;
+
+function clearHighlight() {
+  document.querySelectorAll(".line-card.playing").forEach(el => el.classList.remove("playing"));
+}
+
+function stopAll() {
+  seqToken++;
+  isPlayingAll = false;
+  audio.pause();
+  audio.currentTime = 0;
+  clearHighlight();
+  btnPlayAll.style.display = "inline-flex";
+  btnStop.style.display = "none";
+  statusText.textContent = "정지됨";
+}
+
+function playSingle(src, cardEl, label) {
+  seqToken++;
+  isPlayingAll = false;
+  btnPlayAll.style.display = "inline-flex";
+  btnStop.style.display = "none";
+  audio.pause();
+  clearHighlight();
+  fullAudioPlayer.pause();
+  const resolvedSrc = src.includes('%') ? src : encodeURI(src);
+  audio.src = resolvedSrc;
+  audio.load();
+  audio.playbackRate = parseFloat(speedSelect.value);
+  if (cardEl) cardEl.classList.add("playing");
+  statusText.textContent = `재생 중: ${label}`;
+  audio.play().catch(() => {
+    statusText.textContent = "오디오 파일을 찾을 수 없습니다: " + src;
+  });
+  audio.onended = () => {
+    if (cardEl) cardEl.classList.remove("playing");
+    if (!isPlayingAll) statusText.textContent = "재생 완료";
+  };
+}
+
+function playPromise(src) {
+  return new Promise((resolve, reject) => {
+    const resolvedSrc = src.includes('%') ? src : encodeURI(src);
+    audio.src = resolvedSrc;
+    audio.load();
+    audio.playbackRate = parseFloat(speedSelect.value);
+    audio.onended = () => resolve();
+    audio.onerror = () => reject(new Error(src));
+    audio.play().catch(reject);
+  });
+}
+
+function sleep(ms) {
+  return new Promise(r => setTimeout(r, ms));
+}
+
+async function startPlayAll() {
+  stopAll();
+  fullAudioPlayer.pause();
+  const token = ++seqToken;
+  isPlayingAll = true;
+  btnPlayAll.style.display = "none";
+  btnStop.style.display = "inline-flex";
+
+  const repeats = chkRepeat.checked ? 2 : 1;
+  for (let i = 0; i < allLines.length; i++) {
+    if (token !== seqToken) return;
+    const { line, card } = allLines[i];
+    clearHighlight();
+    card.classList.add("playing");
+    card.scrollIntoView({ behavior: "smooth", block: "center" });
+    for (let r = 0; r < repeats; r++) {
+      if (token !== seqToken) return;
+      statusText.textContent = `연속 재생 ${i + 1}/${allLines.length} (${line.speaker})${repeats > 1 ? ` [${r + 1}/${repeats}회]` : ""}`;
+      try {
+        await playPromise(line.file);
+      } catch (e) {
+        statusText.textContent = "재생 오류: " + line.file;
+      }
+      if (token !== seqToken) return;
+      await sleep(r < repeats - 1 ? 450 : 700);
+    }
+  }
+  if (token === seqToken) {
+    clearHighlight();
+    isPlayingAll = false;
+    btnPlayAll.style.display = "inline-flex";
+    btnStop.style.display = "none";
+    statusText.textContent = "전체 재생 완료";
+  }
+}
+
+btnPlayAll.addEventListener("click", startPlayAll);
+btnStop.addEventListener("click", stopAll);
+speedSelect.addEventListener("change", () => {
+  const rate = parseFloat(speedSelect.value);
+  audio.playbackRate = rate;
+  fullAudioPlayer.playbackRate = rate;
+});
+document.getElementById("btnToggleFullAudio").addEventListener("click", () => {
+  document.getElementById("fullAudioWrap").classList.toggle("open");
+});
+document.getElementById("chkPy").addEventListener("change", (e) => {
+  document.body.classList.toggle("hide-py", !e.target.checked);
+});
+document.getElementById("chkKo").addEventListener("change", (e) => {
+  document.body.classList.toggle("hide-ko", !e.target.checked);
+});
+document.getElementById("roleSelect").addEventListener("change", (e) => {
+  document.body.classList.remove("mask-a", "mask-b", "mask-all");
+  document.querySelectorAll(".line-card.revealed").forEach(el => el.classList.remove("revealed"));
+  if (e.target.value !== "none") {
+    document.body.classList.add(e.target.value);
+  }
+});
+</script>
+</body>
+</html>

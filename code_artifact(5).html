@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>금주의 띠별 주간 운세</title>
+    <!-- Tailwind CSS CDN 로드 -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        /* 기본 폰트 및 배경 설정 */
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            background: linear-gradient(135deg, #fdfbfb 0%, #ebedee 100%);
+            min-height: 100vh;
+        }
+        /* 부드러운 카드 등장 애니메이션 */
+        @keyframes fadeSlideUp {
+            from {
+                opacity: 0;
+                transform: translateY(16px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        .animate-fade-up {
+            animation: fadeSlideUp 0.45s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+        /* 선택된 띠 버튼 강조 효과 */
+        .zodiac-btn-active {
+            background: linear-gradient(135deg, #6366f1 0%, #8b5cf6 100%);
+            color: #ffffff !important;
+            border-color: transparent !important;
+            box-shadow: 0 10px 20px -5px rgba(99, 102, 241, 0.4);
+            transform: translateY(-2px);
+        }
+        /* 프로그레스 바 트랜지션 */
+        .score-bar {
+            transition: width 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        /* 스크롤바 숨김 (모바일 가로 스크롤용) */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+</head>
+<body class="p-3 sm:p-6 md:p-8 flex justify-center items-start">
+    <!-- 메인 컨테이너 -->
+    <main class="w-full max-w-2xl bg-white rounded-3xl shadow-2xl overflow-hidden border border-gray-100">
+        <!-- 상단 헤더 (표지 영역) -->
+        <header class="relative bg-gradient-to-br from-indigo-900 via-purple-800 to-fuchsia-700 text-white p-7 sm:p-9 text-center overflow-hidden">
+            <!-- 배경 빛 번짐 장식 -->
+            <div class="absolute -top-20 -left-20 w-56 h-56 bg-amber-300/20 rounded-full blur-3xl pointer-events-none"></div>
+            <div class="absolute -bottom-20 -right-20 w-56 h-56 bg-pink-400/25 rounded-full blur-3xl pointer-events-none"></div>
+
+            <div class="relative z-10">
+                <div class="inline-flex items-center gap-2 bg-white/15 backdrop-blur-md border border-white/25 text-amber-200 text-xs font-bold px-3.5 py-1.5 rounded-full mb-3">
+                    <span class="w-2 h-2 rounded-full bg-amber-300 animate-pulse"></span>
+                    <span id="weekRangeText">이번 주 운세 계산 중...</span>
+                </div>
+                <h1 class="text-3xl sm:text-4xl font-black tracking-tight drop-shadow-md">
+                    ✨ 띠별 <span class="text-amber-300">주간 운세</span>
+                </h1>
+                <p class="text-white/85 text-sm sm:text-base mt-2 font-medium">
+                    12간지 띠를 선택하여 이번 주의 기운과 행운 팁을 확인하세요!
+                </p>
+            </div>
+        </header>
+
+        <!-- 12간지 띠 선택 그리드 영역 -->
+        <section class="p-5 sm:p-7 bg-gray-50/70 border-b border-gray-100">
+            <div class="flex items-center justify-between mb-3">
+                <h2 class="text-sm font-bold text-gray-700">나의 띠 선택하기</h2>
+                <span class="text-xs text-gray-400">터치하여 변경</span>
+            </div>
+            <div id="zodiacGrid" class="grid grid-cols-4 sm:grid-cols-6 gap-2 sm:gap-2.5">
+                <!-- JavaScript로 12간지 버튼 동적 생성 -->
+            </div>
+        </section>
+
+        <!-- 선택된 띠의 상세 주간 운세 영역 -->
+        <section id="fortuneResult" class="p-5 sm:p-8">
+            <!-- JavaScript로 운세 내용 렌더링 -->
+        </section>
+
+        <!-- 하단 버튼 및 안내 문구 -->
+        <footer class="px-5 sm:px-8 pb-7 pt-2">
+            <div class="flex gap-3 mb-5">
+                <button id="copyFortuneBtn" class="flex-1 bg-indigo-600 hover:bg-indigo-700 active:scale-[0.98] text-white font-bold py-3.5 px-5 rounded-2xl shadow-lg shadow-indigo-200 transition-all duration-200 flex items-center justify-center gap-2 text-sm sm:text-base">
+                    <span>📋 내 운세 공유용 복사</span>
+                </button>
+            </div>
+
+            <!-- 토스트 메시지 -->
+            <div id="toastMsg" class="hidden mb-4 text-center text-sm font-semibold text-emerald-700 bg-emerald-50 border border-emerald-200 rounded-xl py-2.5 px-4">
+                이번 주 운세가 클립보드에 복사되었습니다!
+            </div>
+
+            <p class="text-center text-xs text-gray-400 leading-relaxed">
+                본 주간 운세는 전통 명리학의 재미를 담은 콘텐츠로, 날짜에 따라 매주 새롭게 갱신됩니다.<br>
+                좋은 기운은 크게 받아들이고 조심할 점은 가볍게 참고해 보세요.
+            </p>
+        </footer>
+    </main>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const zodiacGrid = document.getElementById('zodiacGrid');
+            const fortuneResult = document.getElementById('fortuneResult');
+            const weekRangeText = document.getElementById('weekRangeText');
+            const copyFortuneBtn = document.getElementById('copyFortuneBtn');
+            const toastMsg = document.getElementById('toastMsg');
+
+            // 12간지 기본 데이터
+            const zodiacs = [
+                { id: 0, name: '쥐띠', emoji: '🐭', years: [1960, 1972, 1984, 1996, 2008] },
+                { id: 1, name: '소띠', emoji: '🐮', years: [1961, 1973, 1985, 1997, 2009] },
+                { id: 2, name: '호랑이띠', emoji: '🐯', years: [1962, 1974, 1986, 1998, 2010] },
+                { id: 3, name: '토끼띠', emoji: '🐰', years: [1963, 1975, 1987, 1999, 2011] },
+                { id: 4, name: '용띠', emoji: '🐲', years: [1964, 1976, 1988, 2000, 2012] },
+                { id: 5, name: '뱀띠', emoji: '🐍', years: [1965, 1977, 1989, 2001, 2013] },
+                { id: 6, name: '말띠', emoji: '🐴', years: [1966, 1978, 1990, 2002, 2014] },
+                { id: 7, name: '양띠', emoji: '🐑', years: [1967, 1979, 1991, 2003, 2015] },
+                { id: 8, name: '원숭이띠', emoji: '🐵', years: [1968, 1980, 1992, 2004, 2016] },
+                { id: 9, name: '닭띠', emoji: '🐔', years: [1969, 1981, 1993, 2005, 2017] },
+                { id: 10, name: '개띠', emoji: '🐶', years: [1970, 1982, 1994, 2006, 2018] },
+                { id: 11, name: '돼지띠', emoji: '🐷', years: [1971, 1983, 1995, 2007, 2019] }
+            ];
+
+            // 운세 문구 풀 (매주 시드 기반으로 조합)
+            const generalMessages = [
+                '이번 주는 그동안 미뤄왔던 일들이 시원하게 풀리는 상승의 흐름입니다. 자신감을 가지고 한 걸음 먼저 나서보세요.',
+                '차분하게 내실을 다지기 좋은 한 주입니다. 급하게 서두르기보다 주변을 살피며 꼼꼼하게 계획을 점검하면 큰 성과가 따릅니다.',
+                '예상치 못한 귀인의 도움이나 반가운 소식이 찾아오는 주간입니다. 열린 마음으로 주변 사람들과 소통해 보세요.',
+                '새로운 시작과 도전에 행운이 따르는 시기입니다. 작은 아이디어라도 놓치지 말고 기록하고 실행으로 옮겨보세요.',
+                '에너지가 넘치는 한 주지만, 과욕은 금물입니다. 일과 휴식의 균형을 잘 맞추면 원하는 결과를 편안하게 얻을 수 있습니다.',
+                '인간관계에서 따뜻한 에너지를 얻게 되는 주간입니다. 가까운 사람에게 먼저 안부를 전하면 더 큰 행운으로 돌아옵니다.'
+            ];
+
+            const moneyTips = [
+                '작은 지출을 줄이고 고정비를 점검하기 좋은 때입니다.',
+                '생각지도 못한 부수입이나 기분 좋은 혜택이 생길 수 있습니다.',
+                '충동구매만 조심한다면 무난하고 안정적인 흐름이 이어집니다.',
+                '투자나 큰 결정은 주변 전문가와 상의 후 신중히 결정하세요.'
+            ];
+
+            const loveTips = [
+                '솔직한 대화 한마디가 관계를 한층 더 깊게 만들어 줍니다.',
+                '새로운 인연의 기운이 감도니 모임이나 외출을 긍정적으로 생각해보세요.',
+                '상대방의 작은 장점을 칭찬해주면 웃음꽃이 피어나는 주간입니다.',
+                '혼자만의 시간을 가지며 마음을 정리하기에도 아주 좋은 시기입니다.'
+            ];
+
+            const healthTips = [
+                '가벼운 스트레칭과 충분한 수분 섭취로 활력을 채워보세요.',
+                '밤늦은 스마트폰 사용을 줄이고 숙면에 집중하면 컨디션이 급상승합니다.',
+                '식사 시간을 규칙적으로 유지하고 따뜻한 차 한 잔의 여유를 즐기세요.',
+                '산책이나 가벼운 유산소 운동으로 쌓였던 스트레스를 날려버리기 좋습니다.'
+            ];
+
+            const yearMessages = [
+                '오랜 고민이 해결되며 마음이 한결 가벼워집니다.',
+                '주변의 인정을 받게 되는 기분 좋은 일이 생깁니다.',
+                '건강 관리와 컨디션 조절에 신경 쓰면 더욱 빛나는 한 주입니다.',
+                '재물 흐름이 안정적이고 작은 행운이 자주 찾아옵니다.',
+                '새로운 목표를 세우고 도전하기에 가장 알맞은 타이밍입니다.'
+            ];
+
+            const luckyColors = ['로열 블루', '에메랄드 그린', '골드 옐로우', '코랄 핑크', '라벤더 퍼플', '아이보리 화이트'];
+            const luckyDirections = ['동쪽', '서쪽', '남쪽', '북쪽', '남동쪽', '북서쪽'];
+
+            let selectedZodiacId = 0;
+            let currentWeekSeed = 0;
+            let currentCopyText = '';
+
+            /**
+             * 이번 주(월요일~일요일) 날짜 범위 계산 및 고유 시드 생성
+             */
+            function calculateCurrentWeek() {
+                const now = new Date();
+                const day = now.getDay(); // 0(일) ~ 6(토)
+                const diffToMonday = day === 0 ? -6 : 1 - day;
+
+                const monday = new Date(now);
+                monday.setDate(now.getDate() + diffToMonday);
+
+                const sunday = new Date(monday);
+                sunday.setDate(monday.getDate() + 6);
+
+                const format = (d) => `${d.getMonth() + 1}.${d.getDate()}`;
+                weekRangeText.textContent = `금주의 운세 (${monday.getFullYear()}년 ${format(monday)} ~ ${format(sunday)})`;
+
+                // 주차 기반 시드 생성 (매주 다른 운세 고정 출력)
+                currentWeekSeed = monday.getFullYear() * 10000 + (monday.getMonth() + 1) * 100 + monday.getDate();
+            }
+
+            /**
+             * 시드 기반 결정론적 난수 생성기 (0 ~ 1)
+             */
+            function seededRandom(seed) {
+                const x = Math.sin(seed) * 10000;
+                return x - Math.floor(x);
+            }
+
+            /**
+             * 12간지 버튼 그리드 렌더링
+             */
+            function renderZodiacButtons() {
+                zodiacGrid.innerHTML = '';
+                zodiacs.forEach(z => {
+                    const btn = document.createElement('button');
+                    const isActive = z.id === selectedZodiacId;
+                    btn.className = `flex flex-col items-center justify-center py-2.5 px-1 rounded-2xl border transition-all duration-200 cursor-pointer ${
+                        isActive
+                            ? 'zodiac-btn-active'
+                            : 'bg-white border-gray-200 text-gray-700 hover:border-indigo-300 hover:bg-indigo-50/40'
+                    }`;
+                    btn.innerHTML = `
+                        <span class="text-2xl mb-1 leading-none">${z.emoji}</span>
+                        <span class="text-xs font-bold tracking-tight">${z.name}</span>
+                    `;
+                    btn.addEventListener('click', () => {
+                        selectedZodiacId = z.id;
+                        renderZodiacButtons();
+                        renderFortune(z);
+                    });
+                    zodiacGrid.appendChild(btn);
+                });
+            }
+
+            /**
+             * 선택된 띠의 상세 운세 계산 및 렌더링
+             */
+            function renderFortune(zodiac) {
+                const baseSeed = currentWeekSeed + zodiac.id * 97;
+
+                const generalScore = Math.floor(seededRandom(baseSeed + 1) * 26) + 74; // 74 ~ 99점
+                const moneyScore = Math.floor(seededRandom(baseSeed + 2) * 31) + 68;   // 68 ~ 98점
+                const loveScore = Math.floor(seededRandom(baseSeed + 3) * 31) + 68;
+                const healthScore = Math.floor(seededRandom(baseSeed + 4) * 31) + 68;
+
+                const generalText = generalMessages[Math.floor(seededRandom(baseSeed + 11) * generalMessages.length)];
+                const moneyText = moneyTips[Math.floor(seededRandom(baseSeed + 12) * moneyTips.length)];
+                const loveText = loveTips[Math.floor(seededRandom(baseSeed + 13) * loveTips.length)];
+                const healthText = healthTips[Math.floor(seededRandom(baseSeed + 14) * healthTips.length)];
+
+                const luckyColor = luckyColors[Math.floor(seededRandom(baseSeed + 21) * luckyColors.length)];
+                const luckyNum = Math.floor(seededRandom(baseSeed + 22) * 45) + 1;
+                const luckyDir = luckyDirections[Math.floor(seededRandom(baseSeed + 23) * luckyDirections.length)];
+
+                // 출생년도별 한 줄 운세 생성
+                const yearItemsHtml = zodiac.years.map((year, idx) => {
+                    const msg = yearMessages[Math.floor(seededRandom(baseSeed + 30 + idx * 7) * yearMessages.length)];
+                    return `
+                        <div class="flex items-start gap-3 p-3 rounded-xl bg-gray-50 border border-gray-100">
+                            <span class="shrink-0 text-xs font-extrabold text-indigo-700 bg-indigo-100 px-2.5 py-1 rounded-lg">${year}년생</span>
+                            <p class="text-sm text-gray-700 leading-snug">${msg}</p>
+                        </div>
+                    `;
+                }).join('');
+
+                // 클립보드 복사용 텍스트 저장
+                currentCopyText = `[${weekRangeText.textContent}]\n${zodiac.emoji} ${zodiac.name} 주간 운세 (총운 ${generalScore}점)\n\n${generalText}\n\n- 재물운: ${moneyScore}점 (${moneyText})\n- 애정운: ${loveScore}점 (${loveText})\n- 건강운: ${healthScore}점 (${healthText})\n\n🍀 행운 팁: ${luckyColor} / 숫자 ${luckyNum} / ${luckyDir}`;
+
+                fortuneResult.innerHTML = `
+                    <div class="animate-fade-up">
+                        <!-- 선택된 띠 헤더 카드 -->
+                        <div class="flex items-center justify-between bg-gradient-to-r from-indigo-50 to-purple-50 p-4 sm:p-5 rounded-2xl border border-indigo-100 mb-6">
+                            <div class="flex items-center gap-3.5">
+                                <div class="w-14 h-14 rounded-2xl bg-white shadow-sm flex items-center justify-center text-3xl">
+                                    ${zodiac.emoji}
+                                </div>
+                                <div>
+                                    <h3 class="text-xl font-black text-gray-900">${zodiac.name} 주간 총운</h3>
+                                    <p class="text-xs font-semibold text-indigo-600 mt-0.5">이번 주 종합 에너지 지수</p>
+                                </div>
+                            </div>
+                            <div class="text-right">
+                                <span class="text-3xl font-black text-indigo-600">${generalScore}</span>
+                                <span class="text-sm font-bold text-indigo-400">점</span>
+                            </div>
+                        </div>
+
+                        <!-- 주간 총운 본문 -->
+                        <p class="text-gray-700 text-sm sm:text-base leading-relaxed bg-white p-4 rounded-2xl border border-gray-100 shadow-sm mb-6">
+                            "${generalText}"
+                        </p>
+
+                        <!-- 행운 키워드 3종 -->
+                        <div class="grid grid-cols-3 gap-2.5 mb-6">
+                            <div class="bg-amber-50 border border-amber-100 rounded-2xl p-3 text-center">
+                                <p class="text-[11px] font-bold text-amber-600 mb-1">행운의 색</p>
+                                <p class="text-xs sm:text-sm font-extrabold text-gray-800">${luckyColor}</p>
+                            </div>
+                            <div class="bg-emerald-50 border border-emerald-100 rounded-2xl p-3 text-center">
+                                <p class="text-[11px] font-bold text-emerald-600 mb-1">행운의 숫자</p>
+                                <p class="text-xs sm:text-sm font-extrabold text-gray-800">${luckyNum}</p>
+                            </div>
+                            <div class="bg-sky-50 border border-sky-100 rounded-2xl p-3 text-center">
+                                <p class="text-[11px] font-bold text-sky-600 mb-1">행운의 방향</p>
+                                <p class="text-xs sm:text-sm font-extrabold text-gray-800">${luckyDir}</p>
+                            </div>
+                        </div>
+
+                        <!-- 부문별 상세 운세 (재물 / 애정 / 건강) -->
+                        <div class="space-y-4 mb-7">
+                            ${createScoreRow('💰 재물운', moneyScore, moneyText, 'bg-amber-500')}
+                            ${createScoreRow('💖 애정운', loveScore, loveText, 'bg-rose-500')}
+                            ${createScoreRow('🌿 건강운', healthScore, healthText, 'bg-emerald-500')}
+                        </div>
+
+                        <!-- 출생년도별 미니 운세 -->
+                        <div>
+                            <h4 class="text-sm font-bold text-gray-800 mb-3 flex items-center gap-1.5">
+                                <span>📅 출생년도별 한 줄 운세</span>
+                            </h4>
+                            <div class="space-y-2">
+                                ${yearItemsHtml}
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }
+
+            /**
+             * 부문별 점수 프로그레스 바 HTML 생성
+             */
+            function createScoreRow(label, score, tip, colorClass) {
+                return `
+                    <div class="bg-gray-50/80 p-3.5 rounded-2xl border border-gray-100">
+                        <div class="flex items-center justify-between mb-1.5">
+                            <span class="text-sm font-bold text-gray-800">${label}</span>
+                            <span class="text-sm font-extrabold text-gray-700">${score}점</span>
+                        </div>
+                        <div class="w-full h-2 bg-gray-200 rounded-full overflow-hidden mb-2">
+                            <div class="score-bar h-full ${colorClass} rounded-full" style="width: ${score}%"></div>
+                        </div>
+                        <p class="text-xs text-gray-600 leading-relaxed">${tip}</p>
+                    </div>
+                `;
+            }
+
+            /**
+             * 운세 텍스트 클립보드 복사 (iFrame 호환 execCommand)
+             */
+            copyFortuneBtn.addEventListener('click', () => {
+                if (!currentCopyText) return;
+                const temp = document.createElement('textarea');
+                temp.value = currentCopyText;
+                document.body.appendChild(temp);
+                temp.select();
+                try {
+                    document.execCommand('copy');
+                    toastMsg.classList.remove('hidden');
+                    setTimeout(() => toastMsg.classList.add('hidden'), 2400);
+                } catch (err) {
+                    console.error('복사 실패:', err);
+                } finally {
+                    document.body.removeChild(temp);
+                }
+            });
+
+            // 초기화 실행
+            calculateCurrentWeek();
+            renderZodiacButtons();
+            renderFortune(zodiacs[selectedZodiacId]);
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>매주 로또 당첨 예상 번호 생성기</title>
+    <!-- Tailwind CSS CDN 로드 -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        /* 기본 폰트 및 배경 스타일 */
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            background: linear-gradient(135deg, #f3f4f6 0%, #e5e7eb 100%);
+            min-height: 100vh;
+        }
+        /* 로또 볼 기본 스타일 및 등장 애니메이션 */
+        .lotto-ball {
+            width: 44px;
+            height: 44px;
+            border-radius: 9999px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 1.125rem;
+            color: #ffffff;
+            box-shadow: inset -3px -3px 6px rgba(0, 0, 0, 0.25), 0 4px 6px rgba(0, 0, 0, 0.1);
+            text-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
+            animation: popIn 0.35s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+            opacity: 0;
+            transform: scale(0.5);
+        }
+        @keyframes popIn {
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+        /* 동행복권 번호 대역별 색상 지정 */
+        .ball-yellow { background: linear-gradient(135deg, #fbc400, #d99b00); } /* 1 ~ 10 */
+        .ball-blue   { background: linear-gradient(135deg, #69c8f2, #2692c8); } /* 11 ~ 20 */
+        .ball-red    { background: linear-gradient(135deg, #ff7272, #d63636); } /* 21 ~ 30 */
+        .ball-gray   { background: linear-gradient(135deg, #aaaaaa, #6e6e6e); } /* 31 ~ 40 */
+        .ball-green  { background: linear-gradient(135deg, #b0d840, #7ca318); } /* 41 ~ 45 */
+
+        /* 상단 표지(배너) 둥실둥실 애니메이션 */
+        @keyframes floatSlow {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-10px) rotate(3deg); }
+        }
+        @keyframes floatReverse {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(8px) rotate(-4deg); }
+        }
+        .animate-float-slow { animation: floatSlow 4s ease-in-out infinite; }
+        .animate-float-reverse { animation: floatReverse 5s ease-in-out infinite; }
+
+        /* 반응형 모바일 볼 크기 조정 */
+        @media (max-width: 480px) {
+            .lotto-ball {
+                width: 38px;
+                height: 38px;
+                font-size: 1rem;
+            }
+        }
+    </style>
+</head>
+<body class="flex items-center justify-center p-4 sm:p-6">
+    <!-- 메인 컨테이너 카드 -->
+    <main class="bg-white w-full max-w-lg rounded-3xl shadow-2xl overflow-hidden border border-gray-100">
+        <!-- 상단 헤더 영역 (눈에 확 띄는 표지 디자인 적용) -->
+        <header class="relative bg-gradient-to-br from-violet-700 via-fuchsia-600 to-amber-500 text-white p-7 sm:p-9 text-center overflow-hidden">
+            <!-- 배경 장식: 은은한 빛 번짐 효과 -->
+            <div class="absolute -top-16 -left-16 w-48 h-48 bg-yellow-300/30 rounded-full blur-3xl pointer-events-none"></div>
+            <div class="absolute -bottom-16 -right-16 w-48 h-48 bg-pink-400/30 rounded-full blur-3xl pointer-events-none"></div>
+
+            <!-- 배경 장식: 입체 황금빛 로또 볼 SVG (좌/우) -->
+            <svg class="absolute top-3 left-3 w-16 h-16 sm:w-20 sm:h-20 opacity-90 drop-shadow-xl animate-float-slow pointer-events-none" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <defs>
+                    <radialGradient id="goldBall" cx="35%" cy="35%" r="65%">
+                        <stop offset="0%" stop-color="#FFF59D"/>
+                        <stop offset="50%" stop-color="#FBC02D"/>
+                        <stop offset="100%" stop-color="#E65100"/>
+                    </radialGradient>
+                </defs>
+                <circle cx="50" cy="50" r="46" fill="url(#goldBall)" stroke="#FFF8E1" stroke-width="2"/>
+                <circle cx="50" cy="50" r="24" fill="white" fill-opacity="0.92"/>
+                <text x="50" y="59" text-anchor="middle" font-size="26" font-weight="900" fill="#D84315" font-family="sans-serif">7</text>
+            </svg>
+
+            <svg class="absolute bottom-2 right-3 w-14 h-14 sm:w-18 sm:h-18 opacity-85 drop-shadow-xl animate-float-reverse pointer-events-none" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <defs>
+                    <radialGradient id="redBall" cx="35%" cy="35%" r="65%">
+                        <stop offset="0%" stop-color="#FFAB91"/>
+                        <stop offset="50%" stop-color="#E53935"/>
+                        <stop offset="100%" stop-color="#880E4F"/>
+                    </radialGradient>
+                </defs>
+                <circle cx="50" cy="50" r="46" fill="url(#redBall)" stroke="#FFEBEE" stroke-width="2"/>
+                <circle cx="50" cy="50" r="24" fill="white" fill-opacity="0.92"/>
+                <text x="50" y="59" text-anchor="middle" font-size="24" font-weight="900" fill="#B71C1C" font-family="sans-serif">45</text>
+            </svg>
+
+            <!-- 상단 뱃지 및 타이틀 콘텐츠 -->
+            <div class="relative z-10">
+                <div class="inline-flex items-center gap-1.5 bg-white/20 backdrop-blur-md border border-white/30 text-yellow-100 text-xs font-bold px-3.5 py-1.5 rounded-full mb-3 shadow-sm">
+                    <span class="inline-block w-2 h-2 rounded-full bg-yellow-300 animate-pulse"></span>
+                    매주 토요일 저녁 8시 35분 추첨
+                </div>
+                <h1 class="text-3xl sm:text-4xl font-black tracking-tight drop-shadow-md">
+                    <span class="text-yellow-200">인생 역전!</span> 로또 번호 생성기
+                </h1>
+                <p id="nextDrawInfo" class="text-white/95 font-semibold text-sm mt-2.5 drop-shadow-sm">이번 주 추첨일 계산 중...</p>
+            </div>
+        </header>
+
+        <!-- 컨트롤 패널 영역 -->
+        <section class="p-6 sm:p-8">
+            <!-- 게임 수 선택 옵션 (1/2/3/4/5게임 전체 지원) -->
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-6 bg-gray-50 p-4 rounded-2xl border border-gray-200">
+                <label for="gameCount" class="text-sm font-semibold text-gray-700">생성할 게임 수</label>
+                <div class="flex items-center gap-2">
+                    <select id="gameCount" class="bg-white border border-gray-300 text-gray-800 text-sm font-medium rounded-xl px-4 py-2 focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                        <option value="1">1게임 (1,000원)</option>
+                        <option value="2">2게임 (2,000원)</option>
+                        <option value="3">3게임 (3,000원)</option>
+                        <option value="4">4게임 (4,000원)</option>
+                        <option value="5" selected>5게임 (5,000원)</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- 번호 생성 및 복사 버튼 그룹 -->
+            <div class="flex gap-3 mb-6">
+                <button id="generateBtn" class="flex-1 bg-indigo-600 hover:bg-indigo-700 active:scale-[0.98] text-white font-bold py-3.5 px-6 rounded-2xl shadow-lg shadow-indigo-200 transition-all duration-200 flex items-center justify-center gap-2">
+                    <span>번호 생성하기</span>
+                </button>
+                <button id="copyBtn" class="bg-gray-100 hover:bg-gray-200 active:scale-[0.98] text-gray-700 font-semibold py-3.5 px-5 rounded-2xl transition-all duration-200" title="번호 복사하기">
+                    복사
+                </button>
+            </div>
+
+            <!-- 생성된 로또 번호 리스트가 표시될 영역 -->
+            <div id="resultsContainer" class="space-y-3 min-h-[120px]">
+                <!-- 자바스크립트로 동적 생성 -->
+            </div>
+
+            <!-- 안내 메시지 및 토스트 알림 -->
+            <div id="toastMsg" class="hidden mt-4 text-center text-sm font-medium text-emerald-700 bg-emerald-50 border border-emerald-200 rounded-xl py-2.5 px-4 transition-all">
+                생성된 번호가 클립보드에 복사되었습니다!
+            </div>
+
+            <footer class="mt-8 pt-5 border-t border-gray-100 text-center">
+                <p class="text-xs text-gray-400 leading-relaxed">
+                    본 프로그램이 생성하는 번호는 무작위 난수 기반의 예상 번호이며,<br>
+                    당첨을 보장하지 않습니다. 건전한 복권 문화를 응원합니다.
+                </p>
+            </footer>
+        </section>
+    </main>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const generateBtn = document.getElementById('generateBtn');
+            const copyBtn = document.getElementById('copyBtn');
+            const gameCountSelect = document.getElementById('gameCount');
+            const resultsContainer = document.getElementById('resultsContainer');
+            const nextDrawInfo = document.getElementById('nextDrawInfo');
+            const toastMsg = document.getElementById('toastMsg');
+
+            // 현재 생성된 번호 배열 저장 (복사 기능용)
+            let lastGeneratedGames = [];
+
+            /**
+             * 다가오는 토요일(이번 주 로또 추첨일) 날짜를 계산하여 화면에 표시합니다.
+             */
+            function updateNextDrawDate() {
+                const now = new Date();
+                const dayOfWeek = now.getDay(); // 0(일) ~ 6(토)
+                // 토요일(6)까지 남은 일수 계산
+                const daysUntilSaturday = (6 - dayOfWeek + 7) % 7;
+                const nextSat = new Date(now);
+                nextSat.setDate(now.getDate() + daysUntilSaturday);
+
+                const year = nextSat.getFullYear();
+                const month = nextSat.getMonth() + 1;
+                const date = nextSat.getDate();
+
+                const dDayText = daysUntilSaturday === 0 ? '오늘' : `D-${daysUntilSaturday}`;
+                nextDrawInfo.textContent = `다가오는 추첨일: ${year}년 ${month}월 ${date}일(토) [${dDayText}]`;
+            }
+
+            /**
+             * 숫자에 맞는 동행복권 공 색상 클래스를 반환합니다.
+             * @param {number} num - 1~45 사이의 로또 번호
+             * @returns {string} CSS 클래스명
+             */
+            function getBallColorClass(num) {
+                if (num <= 10) return 'ball-yellow';
+                if (num <= 20) return 'ball-blue';
+                if (num <= 30) return 'ball-red';
+                if (num <= 40) return 'ball-gray';
+                return 'ball-green';
+            }
+
+            /**
+             * 1~45 사이의 중복 없는 6개 번호를 오름차순으로 생성합니다.
+             * @returns {number[]} 정렬된 6개의 번호 배열
+             */
+            function createSingleGame() {
+                const numbers = new Set();
+                while (numbers.size < 6) {
+                    const randomNum = Math.floor(Math.random() * 45) + 1;
+                    numbers.add(randomNum);
+                }
+                return Array.from(numbers).sort((a, b) => a - b);
+            }
+
+            /**
+             * 선택된 게임 수만큼 로또 번호를 생성하고 화면에 렌더링합니다.
+             */
+            function generateAllGames() {
+                const count = parseInt(gameCountSelect.value, 10);
+                resultsContainer.innerHTML = '';
+                lastGeneratedGames = [];
+
+                const labels = ['A', 'B', 'C', 'D', 'E'];
+
+                for (let i = 0; i < count; i++) {
+                    const gameNumbers = createSingleGame();
+                    lastGeneratedGames.push(gameNumbers);
+
+                    // 각 게임 행(Row) 생성
+                    const row = document.createElement('div');
+                    row.className = 'flex items-center justify-between bg-gray-50 p-3 sm:p-3.5 rounded-2xl border border-gray-200/80 hover:border-indigo-300 transition-colors';
+
+                    // 게임 라벨 (A, B, C, D, E)
+                    const labelBadge = document.createElement('span');
+                    labelBadge.className = 'text-xs font-extrabold text-indigo-600 bg-indigo-50 w-7 h-7 rounded-full flex items-center justify-center shrink-0 mr-2';
+                    labelBadge.textContent = labels[i];
+                    row.appendChild(labelBadge);
+
+                    // 6개의 볼을 담는 컨테이너
+                    const ballsWrapper = document.createElement('div');
+                    ballsWrapper.className = 'flex flex-1 items-center justify-around gap-1.5';
+
+                    gameNumbers.forEach((num, idx) => {
+                        const ball = document.createElement('div');
+                        ball.className = `lotto-ball ${getBallColorClass(num)}`;
+                        ball.textContent = num;
+                        // 공이 순차적으로 나타나도록 애니메이션 지연 설정
+                        ball.style.animationDelay = `${(i * 0.08) + (idx * 0.04)}s`;
+                        ballsWrapper.appendChild(ball);
+                    });
+
+                    row.appendChild(ballsWrapper);
+                    resultsContainer.appendChild(row);
+                }
+            }
+
+            /**
+             * 생성된 번호를 클립보드에 복사합니다. (iFrame 호환 execCommand 사용)
+             */
+            function copyResultsToClipboard() {
+                if (lastGeneratedGames.length === 0) return;
+
+                const labels = ['A', 'B', 'C', 'D', 'E'];
+                const textToCopy = lastGeneratedGames
+                    .map((nums, idx) => `${labels[idx]}: ${nums.join(', ')}`)
+                    .join('\n');
+
+                const tempTextArea = document.createElement('textarea');
+                tempTextArea.value = textToCopy;
+                document.body.appendChild(tempTextArea);
+                tempTextArea.select();
+
+                try {
+                    document.execCommand('copy');
+                    toastMsg.classList.remove('hidden');
+                    setTimeout(() => {
+                        toastMsg.classList.add('hidden');
+                    }, 2200);
+                } catch (err) {
+                    console.error('복사 실패:', err);
+                } finally {
+                    document.body.removeChild(tempTextArea);
+                }
+            }
+
+            // 이벤트 리스너 등록
+            generateBtn.addEventListener('click', generateAllGames);
+            copyBtn.addEventListener('click', copyResultsToClipboard);
+            gameCountSelect.addEventListener('change', generateAllGames);
+
+            // 초기 실행
+            updateNextDrawDate();
+            generateAllGames();
+        });
+    </script>
+</body>
+</html>
